@@ -1,0 +1,17 @@
+.env
+
+venv/
+.venv/
+env/
+ENV/
+
+data/diem_thi_tuoitre.csv
+data/diem_thi_thanhnien.csv
+
+.vscode/
+.idea/
+
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
