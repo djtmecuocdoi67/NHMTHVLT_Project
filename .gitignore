@@ -8,8 +8,8 @@ ENV/
 data/diem_thi_tuoitre.csv
 data/diem_thi_thanhnien.csv
 data/diem_thi_thpt_sample_v2.csv
-code/luutrumotsoham.ipynb
-code/test.ipynb
+codes/luutrumotsoham.ipynb
+codes/test.ipynb
 
 .vscode/
 .idea/
