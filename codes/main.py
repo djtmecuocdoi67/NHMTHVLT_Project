@@ -98,6 +98,40 @@ def loc_khoi(s,ten_khoi):
     to_hop[ten_khoi] = to_hop[cot].sum(axis=1)
     return to_hop
 
+#Hàm thống kê theo tỉnh phục vụ bảng xếp hạng
+def thong_ke_theo_tinh(s,cot,diem_toi_da=10):
+    df = s[["Tinh",cot]].dropna().copy()
+    df["la_diemtoida"] = df[cot] == diem_toi_da
+
+    thong_ke = df.groupby("Tinh").agg(
+        so_ts = (cot, "count"),
+        dtb = (cot, "mean"),
+        so_diem_toi_da = ("la_diemtoida", "sum"),
+    )
+    thong_ke["diem_toi_da_tren_10k"] = thong_ke["so_diem_toi_da"] / thong_ke["so_ts"] * 10000
+    ma = thong_ke.index.to_series()
+    thong_ke.insert(0,"ten_tinh",ma.map(ma_tinh).fillna(ma))
+    return thong_ke
+
+#Vẽ biểu đồ bảng xếp hạng
+def ve_xep_hang(bang,cot_xh,ten,don_vi):
+    bang = bang.sort_values(cot_xh, ascending=False)
+    so_tinh = len(bang)
+    
+    mau = ["#1f77b4"] * so_tinh
+    mau[:5] = ["#2ca02c"] * 5
+    mau[-5:] = ["#ff7f0e"] * 5
+    
+    fig, ax = plt.subplots(figsize=(10,11))
+    cot = ax.barh(bang["ten_tinh"],bang[cot_xh],color=mau)
+    ax.invert_yaxis()
+    ax.bar_label(cot, padding=3, fontsize=8)
+    ax.tick_params(axis="y", labelsize=9)
+    ax.set_xlim(0, bang[cot_xh].max() * 1.25)
+    ax.set_xlabel(don_vi)
+    ax.set_title(ten)
+    fig.tight_layout()
+    return fig
 
 cot_diem = {
     "TOAN": "Toán",
