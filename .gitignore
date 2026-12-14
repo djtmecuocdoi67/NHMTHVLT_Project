@@ -5,9 +5,9 @@ venv/
 env/
 ENV/
 
-data/diem_thi_tuoitre.csv
-data/diem_thi_thanhnien.csv
-data/diem_thi_thpt_sample_v2.csv
+data/
+*.csv
+*.xlsx
 codes/luutrumotsoham.ipynb
 codes/test.ipynb
 
